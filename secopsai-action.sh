@@ -41,7 +41,9 @@ if [[ "$output_file" == -* || "$output_file" == *$'\n'* || "$output_file" == *$'
 fi
 
 python -m pip install --upgrade pip
-python -m pip install "git+https://github.com/Techris93/secopsai.git@${ref}"
+# Install from a full checkout: SecOpsAI needs files that a plain package install leaves out.
+source_dir="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/secopsai.XXXXXX")"
+python -m pip install --src "$source_dir" -e "git+https://gitlab.com/secopsai-dev/secopsai.git@${ref}#egg=secopsai"
 
 cmd=(secopsai --json)
 case "$mode" in

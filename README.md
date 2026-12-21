@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Techris93/secopsai-action@v1
+      - uses: Techris93/secopsai-action@v1.0.1
         with:
           mode: advisory-check
           ecosystem: npm
@@ -47,7 +47,7 @@ This directory is the source mirror kept with the main SecOpsAI product.
 | Input | Default | Description |
 | --- | --- | --- |
 | `mode` | `supply-chain-scan` | `supply-chain-scan`, `advisory-check`, `discover-campaigns`, or `triage-summary`. |
-| `secopsai-ref` | `main` | Git ref to install from `Techris93/secopsai`. |
+| `secopsai-ref` | `main` | Git ref to install from `gitlab.com/secopsai-dev/secopsai`. |
 | `path` | `.` | Workspace path used by repository-aware modes. |
 | `ecosystem` | empty | Ecosystem for package-specific checks. |
 | `package` | empty | Package, module, extension, or artifact ID. |
@@ -64,7 +64,7 @@ This directory is the source mirror kept with the main SecOpsAI product.
 ### Advisory Check
 
 ```yaml
-- uses: Techris93/secopsai-action@v1
+- uses: Techris93/secopsai-action@v1.0.1
   with:
     mode: advisory-check
     ecosystem: npm
@@ -75,7 +75,7 @@ This directory is the source mirror kept with the main SecOpsAI product.
 ### Supply-Chain Scan
 
 ```yaml
-- uses: Techris93/secopsai-action@v1
+- uses: Techris93/secopsai-action@v1.0.1
   with:
     mode: supply-chain-scan
     ecosystem: pypi
@@ -87,7 +87,7 @@ This directory is the source mirror kept with the main SecOpsAI product.
 ### Campaign Discovery
 
 ```yaml
-- uses: Techris93/secopsai-action@v1
+- uses: Techris93/secopsai-action@v1.0.1
   with:
     mode: discover-campaigns
     since: 24h
